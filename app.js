@@ -63,7 +63,25 @@ function renderBanner(result, items) {
     </div>`;
 }
 
-const VIEWS = { banner: renderBanner };
+const CHECK_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function renderCards(result, items) {
+  if (!result.enough) return renderBanner(result, items); // same hint + odd marks
+  const disp = unitPriceDisplay(result.family, result.ranked[0].unitPrice);
+  const cards = result.ranked.map(r => `
+    <li class="card${r.isCheapest ? ' win' : ''}">
+      <div class="card-top"><span class="label">${esc(itemLabel(items[r.index]))}</span>
+        ${r.isCheapest ? `<span class="tag">${CHECK_ICON} Cheapest</span>`
+          : `<span class="more">${r.percentMore === null ? 'more expensive' : formatPercent(r.percentMore)}</span>`}</div>
+      <div class="muted">${formatMoney(r.unitPrice * disp.multiplier)} ${disp.label}</div>
+    </li>`).join('');
+  const odd = result.excluded.filter(x => x.reason === 'incompatible').map(x => `
+    <li class="card odd"><div class="label">${esc(itemLabel(items[x.index]))}</div>
+      <div>${esc(incompatibleMessage(items[x.index].unit, result.family))}</div></li>`).join('');
+  return `<ul class="cards">${cards}${odd}</ul>`;
+}
+
+const VIEWS = { banner: renderBanner, cards: renderCards };
 
 function renderResults(result, items) {
   $('results').innerHTML = (VIEWS[state.view] ?? renderBanner)(result, items);
@@ -111,7 +129,39 @@ $('clear-all').addEventListener('click', () => {
   render();
 });
 
-renderItems();
-render();
+// --- View and font size, remembered on this phone ---
 
-export { state, render, renderResults, VIEWS };
+const store = {
+  get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage blocked: still works, just not remembered */ } },
+};
+
+function setView(view) {
+  state.view = VIEWS[view] ? view : 'banner';
+  store.set('whichone.view', state.view);
+  document.querySelectorAll('#view-toggle [data-view]').forEach(b =>
+    b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
+  render();
+}
+
+function setFontStep(n) {
+  state.fontStep = Math.min(3, Math.max(0, Number(n) || 0));
+  store.set('whichone.fontStep', String(state.fontStep));
+  document.documentElement.dataset.fontStep = state.fontStep;
+  $('font-down').disabled = state.fontStep === 0;
+  $('font-up').disabled = state.fontStep === 3;
+  render();
+}
+
+$('view-toggle').addEventListener('click', e => {
+  const b = e.target.closest('[data-view]');
+  if (b) setView(b.dataset.view);
+});
+$('font-down').addEventListener('click', () => setFontStep(state.fontStep - 1));
+$('font-up').addEventListener('click', () => setFontStep(state.fontStep + 1));
+
+renderItems();
+setFontStep(store.get('whichone.fontStep'));
+setView(store.get('whichone.view') ?? 'banner');
+
+export { state, render, renderResults, VIEWS, setView, setFontStep };
