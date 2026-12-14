@@ -1,5 +1,5 @@
 import { compare } from './compare.js';
-import { formatPercent, unitPriceDisplay, formatMoney, itemLabel, incompatibleMessage, hintMessage } from './format.js';
+import { formatPercent, formatMoney, itemLabel, incompatibleMessage, hintMessage, displayFor } from './format.js';
 
 const UNIT_OPTIONS = ['', 'g', 'kg', 'ml', 'L', 'pcs'];
 const X_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
@@ -44,7 +44,7 @@ function renderBanner(result, items) {
     const odd = oddRows(result, items);
     return `<p class="hint">${hintMessage(result)}</p>${odd ? `<ul class="rows">${odd}</ul>` : ''}`;
   }
-  const disp = unitPriceDisplay(result.family, result.ranked[0].unitPrice);
+  const disp = displayFor(result);
   const best = result.ranked.filter(r => r.isCheapest);
   const others = result.ranked.filter(r => !r.isCheapest);
   const perUnit = r => `${formatMoney(r.unitPrice * disp.multiplier)} ${disp.label}`;
@@ -67,7 +67,7 @@ const CHECK_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden=
 
 function renderCards(result, items) {
   if (!result.enough) return renderBanner(result, items); // same hint + odd marks
-  const disp = unitPriceDisplay(result.family, result.ranked[0].unitPrice);
+  const disp = displayFor(result);
   const cards = result.ranked.map(r => `
     <li class="card${r.isCheapest ? ' win' : ''}">
       <div class="card-top"><span class="label">${esc(itemLabel(items[r.index]))}</span>
@@ -123,9 +123,13 @@ $('item-list').addEventListener('change', onField);
 $('item-list').addEventListener('click', e => {
   const btn = e.target.closest('[data-remove]');
   if (!btn || state.items.length <= 2) return;
-  state.items.splice(Number(btn.dataset.remove), 1);
+  const i = Number(btn.dataset.remove);
+  state.items.splice(i, 1);
   renderItems();
   render();
+  // Keep keyboard/VoiceOver users in place: next item's ✕, or Add item once ✕ is disabled.
+  const next = document.querySelectorAll('#item-list .remove')[Math.min(i, state.items.length - 1)];
+  (next && !next.disabled ? next : $('add-item')).focus();
 });
 
 $('add-item').addEventListener('click', () => {

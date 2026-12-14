@@ -21,6 +21,12 @@ export function unitPriceDisplay(family, minUnitPrice) {
   return { multiplier: 1000, label: `per 1000${suffix}` };
 }
 
+// A free item (unit price 0) can't set a readable scale, so use the cheapest non-free one.
+export function displayFor(result) {
+  const base = result.ranked.find(r => r.unitPrice > 0)?.unitPrice ?? 0;
+  return unitPriceDisplay(result.family, base);
+}
+
 export function formatMoney(n) {
   return n.toFixed(2);
 }

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { formatPercent, unitPriceDisplay, formatMoney, itemLabel, incompatibleMessage, hintMessage } from '../format.js';
+import { formatPercent, unitPriceDisplay, formatMoney, itemLabel, incompatibleMessage, hintMessage, displayFor } from '../format.js';
 
 test('formatPercent', () => {
   assert.equal(formatPercent(null), '');
@@ -43,4 +43,9 @@ test('count never shows 0.00 per piece (review #2)', () => {
 test('hintMessage explains incompatible units (review #4)', () => {
   assert.equal(hintMessage({ excluded: [] }), 'Enter at least 2 items to compare');
   assert.equal(hintMessage({ excluded: [{ index: 1, reason: 'incompatible' }] }), 'Need at least 2 items with units that can be compared');
+});
+
+test('displayFor skips a free item when picking the scale (minor #4)', () => {
+  assert.equal(displayFor({ family: null, ranked: [{ unitPrice: 0 }, { unitPrice: 0.02 }] }).label, 'per 100');
+  assert.equal(displayFor({ family: 'volume', ranked: [{ unitPrice: 0.041 }] }).label, 'per L');
 });

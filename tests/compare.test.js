@@ -86,3 +86,11 @@ test('parseNumber: comma + 3 digits is a thousands separator (review #1)', () =>
   const r = compare([it('1', 'kg', '5'), it('1,000', 'g', '4.9')]);
   assert.equal(r.ranked[0].index, 1);
 });
+
+test('parseNumber ignores currency symbols and spaces (minor #2)', () => {
+  assert.equal(parseNumber('$3'), 3);
+  assert.equal(parseNumber('฿ 25'), 25);
+  assert.equal(parseNumber('1 000'), 1000);
+  assert.equal(parseNumber('1 000,5'), 1000.5);
+  assert.ok(Number.isNaN(parseNumber('$')));
+});
