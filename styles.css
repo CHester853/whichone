@@ -1,0 +1,106 @@
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('./fonts/AtkinsonHyperlegible-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('./fonts/AtkinsonHyperlegible-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --primary: #0369A1;
+  --bg: #F0F9FF;
+  --text: #0C4A6E;
+  --muted: #475569;
+  --card: #FFFFFF;
+  --border: #BAE6FD;
+  --best: #16A34A;
+  --best-banner: #15803D;
+  --best-tint: #F0FDF4;
+  --more: #DC2626;
+  --fs: 16px;
+}
+html[data-font-step="1"] { --fs: 19px; }
+html[data-font-step="2"] { --fs: 22px; }
+html[data-font-step="3"] { --fs: 26px; }
+
+* { box-sizing: border-box; }
+html { font-size: var(--fs); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto;
+  max-width: 480px;
+  min-height: 100vh;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+           max(1.5rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  font-family: 'Atkinson Hyperlegible', -apple-system, system-ui, sans-serif;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+h1 { font-size: 1.5rem; margin: 0; }
+h2 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.seg { display: flex; gap: 0.25rem; }
+.seg button {
+  min-width: 44px; min-height: 44px; padding: 0 0.6rem;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--card);
+  color: var(--primary); font-weight: 700; cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--primary); color: #fff; border-color: var(--primary); }
+.seg button:disabled { opacity: 0.4; cursor: default; }
+
+/* Buttons */
+.primary, .secondary {
+  display: block; width: 100%; min-height: 48px; margin-top: 0.75rem;
+  border-radius: 14px; font-weight: 700; cursor: pointer;
+}
+.primary { background: var(--primary); color: #fff; border: 0; }
+.secondary { background: transparent; color: var(--primary); border: 1px solid var(--border); }
+
+/* Results: banner view */
+.hint { margin: 0; padding: 1rem; border: 1px dashed var(--border); border-radius: 16px; color: var(--muted); text-align: center; }
+.result { background: var(--card); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+.banner { background: var(--best-banner); color: #fff; padding: 1rem; text-align: center; }
+.banner .kicker { font-size: 0.85rem; letter-spacing: 0.05em; }
+.banner .big { font-size: 1.8rem; font-weight: 700; line-height: 1.2; }
+.rows { list-style: none; margin: 0; padding: 0.25rem 1rem 0.5rem; }
+.rows li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.rows li:last-child { border-bottom: 0; }
+.rows .label { font-weight: 700; }
+.more { color: var(--more); font-weight: 700; }
+.muted, .odd { color: var(--muted); }
+
+/* Input list */
+.item {
+  margin: 0 0 0.75rem; padding: 0.75rem; border: 1px solid var(--border);
+  border-radius: 16px; background: var(--card);
+}
+.item legend { float: left; width: 100%; padding: 0; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+.item .fields { clear: both; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.item label { display: flex; flex-direction: column; flex: 1 1 5rem; font-size: 0.85rem; color: var(--muted); }
+.item label.name { flex-basis: 100%; }
+.item input, .item select {
+  min-height: 44px; margin-top: 0.15rem; padding: 0 0.5rem; width: 100%;
+  border: 1px solid var(--border); border-radius: 10px; background: #fff; font-size: 1rem; color: var(--text);
+}
+.remove {
+  min-width: 44px; min-height: 44px; border: 0; background: transparent; color: var(--muted);
+  border-radius: 10px; cursor: pointer; display: grid; place-items: center;
+}
+.remove:disabled { opacity: 0.3; cursor: default; }
+.item .msg { margin: 0.5rem 0 0; color: var(--more); font-size: 0.9rem; }
+.item .msg:empty { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

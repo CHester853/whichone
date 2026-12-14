@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" data-font-step="0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>WhichOne</title>
+  <meta name="description" content="Compare prices per unit and see which one is cheaper.">
+  <meta name="theme-color" content="#0369A1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="WhichOne">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1>WhichOne</h1>
+    <div class="controls">
+      <div id="view-toggle" class="seg" role="group" aria-label="Result view">
+        <button type="button" data-view="banner" aria-pressed="true">Banner</button>
+        <button type="button" data-view="cards" aria-pressed="false">Cards</button>
+      </div>
+      <div class="seg" role="group" aria-label="Text size">
+        <button type="button" id="font-down" aria-label="Smaller text">A−</button>
+        <button type="button" id="font-up" aria-label="Larger text">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="install-hint" hidden></div>
+
+  <main>
+    <section id="results" aria-live="polite"></section>
+
+    <section id="items" aria-labelledby="items-title">
+      <h2 id="items-title">Your items</h2>
+      <div id="item-list"></div>
+      <button type="button" id="add-item" class="primary">+ Add item</button>
+      <button type="button" id="clear-all" class="secondary">Clear all</button>
+    </section>
+  </main>
+</body>
+</html>
