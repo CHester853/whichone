@@ -67,6 +67,14 @@ button, input, select { font: inherit; color: inherit; }
 .primary { background: var(--primary); color: #fff; border: 0; }
 .secondary { background: transparent; color: var(--primary); border: 1px solid var(--border); }
 
+/* Install hint */
+#install-hint:not([hidden]) {
+  display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; padding: 0.5rem 0.5rem 0.5rem 1rem;
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+}
+#install-hint p { margin: 0; flex: 1; }
+#install-hint svg[role="img"] { vertical-align: -0.2em; color: var(--primary); }
+
 /* Results: banner view */
 .hint { margin: 0; padding: 1rem; border: 1px dashed var(--border); border-radius: 16px; color: var(--muted); text-align: center; }
 .result { background: var(--card); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }

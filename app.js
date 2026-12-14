@@ -160,6 +160,24 @@ $('view-toggle').addEventListener('click', e => {
 $('font-down').addEventListener('click', () => setFontStep(state.fontStep - 1));
 $('font-up').addEventListener('click', () => setFontStep(state.fontStep + 1));
 
+// --- Install hint (iPhone/iPad Safari only, until installed or dismissed) ---
+
+const SHARE_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" aria-label="Share" role="img"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 11v9h14v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+if (isIOS && navigator.standalone !== true && !store.get('whichone.hintDismissed')) {
+  const hint = $('install-hint');
+  hint.innerHTML = `<p>Install WhichOne: tap Share ${SHARE_ICON}, then <b>Add to Home Screen</b>.</p>
+    <button type="button" class="remove" aria-label="Dismiss install tip">${X_ICON}</button>`;
+  hint.hidden = false;
+  hint.querySelector('button').addEventListener('click', () => {
+    store.set('whichone.hintDismissed', '1');
+    hint.hidden = true;
+  });
+}
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
+
 renderItems();
 setFontStep(store.get('whichone.fontStep'));
 setView(store.get('whichone.view') ?? 'banner');

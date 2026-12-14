@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0369A1"/>
+  <!-- two price bars: the shorter (cheaper) one wins -->
+  <rect x="112" y="236" width="120" height="180" rx="24" fill="#FFFFFF"/>
+  <rect x="280" y="136" width="120" height="280" rx="24" fill="#BAE6FD"/>
+  <circle cx="172" cy="164" r="64" fill="#16A34A"/>
+  <path d="M140 166l22 22 44-46" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
