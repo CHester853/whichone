@@ -46,4 +46,8 @@ The app caches itself for offline use, so after you edit a file the browser may 
 | `sw.js` | Offline cache |
 | `tests/` | Automatic checks for `compare.js` and `format.js` |
 
-The Atkinson Hyperlegible font is © Braille Institute and is used under the SIL Open Font License (`fonts/OFL.txt`).
+## License
+
+The code is under the [MIT License](LICENSE).
+
+The Atkinson Hyperlegible font in `fonts/` is © Braille Institute of America and keeps its own [SIL Open Font License](fonts/OFL.txt). The MIT License does not cover it.
