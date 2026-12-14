@@ -1,0 +1,35 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { formatPercent, unitPriceDisplay, formatMoney, itemLabel, incompatibleMessage } from '../format.js';
+
+test('formatPercent', () => {
+  assert.equal(formatPercent(null), '');
+  assert.equal(formatPercent(9.756), '+9.8%');
+  assert.equal(formatPercent(60), '+60.0%');
+  assert.equal(formatPercent(0.0001), '+<0.1%');
+});
+
+test('milk shows per L: 0.041/ml → 41.00 per L', () => {
+  const d = unitPriceDisplay('volume', 0.041);
+  assert.deepEqual(d, { multiplier: 1000, label: 'per L' });
+  assert.equal(formatMoney(0.041 * d.multiplier), '41.00');
+});
+
+test('expensive weight switches to per 100 g', () => {
+  assert.equal(unitPriceDisplay('weight', 2).label, 'per 100 g'); // 2000 per kg > 999
+});
+
+test('blank units pick a readable scale', () => {
+  assert.equal(unitPriceDisplay(null, 0.02).label, 'per 100'); // water: 500 for 10
+  assert.equal(unitPriceDisplay(null, 5).label, 'per 1');
+});
+
+test('itemLabel falls back to size · price', () => {
+  assert.equal(itemLabel({ name: '', quantity: '2', unit: 'L', price: '82' }), '2 L · 82');
+  assert.equal(itemLabel({ name: '  Meiji ', quantity: '2', unit: 'L', price: '82' }), 'Meiji');
+  assert.equal(itemLabel({ name: '', quantity: '500', unit: '', price: '10' }), '500 · 10');
+});
+
+test('incompatibleMessage', () => {
+  assert.equal(incompatibleMessage('ml', 'weight'), "Can't compare ml with g");
+});
