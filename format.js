@@ -14,11 +14,11 @@ export function unitPriceDisplay(family, minUnitPrice) {
     const [big, small] = family === 'weight' ? ['per kg', 'per 100 g'] : ['per L', 'per 100 ml'];
     return minUnitPrice * 1000 > 999 ? { multiplier: 100, label: small } : { multiplier: 1000, label: big };
   }
-  if (family === 'count') return { multiplier: 1, label: 'per piece' };
+  const [one, suffix] = family === 'count' ? ['per piece', ' pcs'] : ['per 1', ''];
   for (const m of [1, 100]) {
-    if (minUnitPrice * m >= 0.1) return { multiplier: m, label: 'per ' + m };
+    if (minUnitPrice * m >= 0.1) return { multiplier: m, label: m === 1 ? one : `per ${m}${suffix}` };
   }
-  return { multiplier: 1000, label: 'per 1000' };
+  return { multiplier: 1000, label: `per 1000${suffix}` };
 }
 
 export function formatMoney(n) {
@@ -33,4 +33,10 @@ export function itemLabel(item) {
 
 export function incompatibleMessage(itemUnit, family) {
   return `Can't compare ${itemUnit} with ${BASE_UNIT[family]}`;
+}
+
+export function hintMessage(result) {
+  return result.excluded.some(x => x.reason === 'incompatible')
+    ? 'Need at least 2 items with units that can be compared'
+    : 'Enter at least 2 items to compare';
 }

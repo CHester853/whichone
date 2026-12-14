@@ -1,5 +1,5 @@
 import { compare } from './compare.js';
-import { formatPercent, unitPriceDisplay, formatMoney, itemLabel, incompatibleMessage } from './format.js';
+import { formatPercent, unitPriceDisplay, formatMoney, itemLabel, incompatibleMessage, hintMessage } from './format.js';
 
 const UNIT_OPTIONS = ['', 'g', 'kg', 'ml', 'L', 'pcs'];
 const X_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
@@ -26,7 +26,7 @@ function renderItems() {
           `<option value="${u}" ${u === item.unit ? 'selected' : ''}>${u || '—'}</option>`).join('')}</select></label>
         <label>Price<input data-field="price" type="text" inputmode="decimal" value="${esc(item.price)}" autocomplete="off"></label>
       </div>
-      <p class="msg" role="status"></p>
+      <p class="msg"></p>
     </fieldset>`).join('');
 }
 
@@ -42,7 +42,7 @@ function oddRows(result, items) {
 function renderBanner(result, items) {
   if (!result.enough) {
     const odd = oddRows(result, items);
-    return `<p class="hint">Enter at least 2 items to compare</p>${odd ? `<ul class="rows">${odd}</ul>` : ''}`;
+    return `<p class="hint">${hintMessage(result)}</p>${odd ? `<ul class="rows">${odd}</ul>` : ''}`;
   }
   const disp = unitPriceDisplay(result.family, result.ranked[0].unitPrice);
   const best = result.ranked.filter(r => r.isCheapest);
@@ -87,9 +87,21 @@ function renderResults(result, items) {
   $('results').innerHTML = (VIEWS[state.view] ?? renderBanner)(result, items);
 }
 
+// Screen readers get one short summary after typing pauses, not the whole result per keystroke.
+let announceTimer;
+function announce(result, items) {
+  clearTimeout(announceTimer);
+  announceTimer = setTimeout(() => {
+    $('announce').textContent = result.enough
+      ? 'Best buy: ' + result.ranked.filter(r => r.isCheapest).map(r => itemLabel(items[r.index])).join(' or ')
+      : hintMessage(result);
+  }, 800);
+}
+
 function render() {
   const result = compare(state.items);
   renderResults(result, state.items);
+  announce(result, state.items);
   document.querySelectorAll('#item-list .item').forEach((row, i) => {
     const odd = result.excluded.find(x => x.index === i && x.reason === 'incompatible');
     row.querySelector('.msg').textContent = odd ? incompatibleMessage(state.items[i].unit, result.family) : '';

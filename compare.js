@@ -10,7 +10,8 @@ export const UNITS = {
 
 // Accepts "1,5" because iPhones in comma locales type the decimal mark as a comma.
 export function parseNumber(text) {
-  const s = String(text ?? '').trim().replace(',', '.');
+  let s = String(text ?? '').trim();
+  s = /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s) ? s.replaceAll(',', '') : s.replace(',', '.'); // "1,000" vs "1,5"
   if (s === '' || !/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
   return Number(s);
 }

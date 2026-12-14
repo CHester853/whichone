@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { formatPercent, unitPriceDisplay, formatMoney, itemLabel, incompatibleMessage } from '../format.js';
+import { formatPercent, unitPriceDisplay, formatMoney, itemLabel, incompatibleMessage, hintMessage } from '../format.js';
 
 test('formatPercent', () => {
   assert.equal(formatPercent(null), '');
@@ -32,4 +32,15 @@ test('itemLabel falls back to size · price', () => {
 
 test('incompatibleMessage', () => {
   assert.equal(incompatibleMessage('ml', 'weight'), "Can't compare ml with g");
+});
+
+test('count never shows 0.00 per piece (review #2)', () => {
+  assert.deepEqual(unitPriceDisplay('count', 0.0002), { multiplier: 1000, label: 'per 1000 pcs' });
+  assert.deepEqual(unitPriceDisplay('count', 0.002), { multiplier: 100, label: 'per 100 pcs' });
+  assert.deepEqual(unitPriceDisplay('count', 5), { multiplier: 1, label: 'per piece' });
+});
+
+test('hintMessage explains incompatible units (review #4)', () => {
+  assert.equal(hintMessage({ excluded: [] }), 'Enter at least 2 items to compare');
+  assert.equal(hintMessage({ excluded: [{ index: 1, reason: 'incompatible' }] }), 'Need at least 2 items with units that can be compared');
 });

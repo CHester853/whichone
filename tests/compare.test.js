@@ -78,3 +78,11 @@ test('changing a unit re-ranks (Review Focus 5)', () => {
   assert.equal(r.ranked[0].index, 1);
   assert.equal(r.excluded[0].reason, 'incompatible');
 });
+
+test('parseNumber: comma + 3 digits is a thousands separator (review #1)', () => {
+  assert.equal(parseNumber('1,000'), 1000);
+  assert.equal(parseNumber('12,500.5'), 12500.5);
+  assert.equal(parseNumber('1,25'), 1.25);
+  const r = compare([it('1', 'kg', '5'), it('1,000', 'g', '4.9')]);
+  assert.equal(r.ranked[0].index, 1);
+});
