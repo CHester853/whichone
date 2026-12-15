@@ -1,5 +1,5 @@
 // Bump the version on every deploy that changes any file below, or phones keep the old copy.
-const CACHE = 'whichone-v1';
+const CACHE = 'whichone-v2';
 
 const FILES = [
   './',
@@ -8,6 +8,10 @@ const FILES = [
   './app.js',
   './compare.js',
   './format.js',
+  './price.html',
+  './price.js',
+  './price-page.js',
+  './settings.js',
   './manifest.webmanifest',
   './fonts/AtkinsonHyperlegible-Regular.woff2',
   './fonts/AtkinsonHyperlegible-Bold.woff2',
