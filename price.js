@@ -13,5 +13,7 @@ export function finalPrice({ price, promo, extra, tax }) {
   if (!(a >= 0 && a <= 100 && b >= 0 && b <= 100)) return { value: null, error: 'Promotions must be between 0 and 100%' };
   const t = pct(tax);
   if (!(t >= 0)) return { value: null, error: 'Tax must be 0% or more' };
-  return { value: p * (1 - a / 100) * (1 - b / 100) * (1 + t / 100), error: '' };
+  const exact = p * (1 - a / 100) * (1 - b / 100) * (1 + t / 100);
+  // Round half-up to the cent like a register; toPrecision first so 10.825 isn't read as 10.82499…
+  return { value: Math.round(Number(exact.toPrecision(12)) * 100) / 100, error: '' };
 }

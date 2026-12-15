@@ -41,11 +41,11 @@ For each item, WhichOne works out **price ÷ quantity** and ranks the items from
 | `manifest.webmanifest` | App name, icon and colours for **Add to Home Screen** |
 | `icons/` | App icon (`icon.svg` is the source; the PNGs are exported from it) |
 | `fonts/` | Atkinson Hyperlegible, bundled so it works offline |
-| `tests/` | Automatic tests for `compare.js` and `format.js` |
+| `tests/` | Automatic tests for `compare.js`, `format.js` and `price.js` |
 
 ## What's saved on the phone
 
-Only the text size, the chosen layout, and whether the install tip was closed (in `localStorage`, keys starting with `whichone.`). The items you type are never saved or sent anywhere.
+Only the text size, the chosen layout, the tax rate on the Final price page, and whether the install tip was closed (in `localStorage`, keys starting with `whichone.`). The items you type are never saved or sent anywhere.
 
 ## Design
 

@@ -21,7 +21,7 @@ test('empty price: nothing yet, no error', () => {
 });
 
 test('parses comma decimals', () => {
-  near(finalPrice({ price: '10', promo: '12,5', extra: '', tax: '8,25' }).value, 10 * 0.875 * 1.0825);
+  assert.equal(finalPrice({ price: '10', promo: '12,5', extra: '', tax: '8,25' }).value, 9.47); // 9.471875 to the cent
 });
 
 test('accepts currency symbol in price', () => {
@@ -44,4 +44,9 @@ test('rejects junk or negative price', () => {
 
 test('rejects negative tax', () => {
   assert.equal(finalPrice({ price: '50', promo: '', extra: '', tax: '-1' }).error, 'Tax must be 0% or more');
+});
+
+test('rounds half cents up like a register: 10 + 8.25% tax → 10.83', () => {
+  assert.equal(finalPrice({ price: '10', promo: '', extra: '', tax: '8.25' }).value, 10.83);
+  assert.equal(finalPrice({ price: '0.15', promo: '50', extra: '', tax: '0' }).value, 0.08);
 });
