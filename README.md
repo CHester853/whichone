@@ -4,9 +4,12 @@
 
 **Try it:** https://chester853.github.io/whichone/
 
+Version 1.1.0 — adds the Final price page.
+
 - Compare as many items as you like, not just two.
 - See "+9.8%" next to each item, not just "more" or "less".
 - Mix sizes like 500 ml and 1 L, or 800 g and 1 kg. WhichOne converts them for you.
+- **Final price** page: type the price, promotion %, an optional extra promotion % and tax % (8% by default) to see what you pay at the register.
 - Make the text bigger or smaller with A− / A+.
 - Choose between two layouts: a big **Best buy** banner, or one card per item.
 - Works offline. No account, no ads, no tracking. Everything stays on your phone.

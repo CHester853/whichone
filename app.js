@@ -1,5 +1,6 @@
 import { compare } from './compare.js';
 import { formatPercent, formatMoney, itemLabel, incompatibleMessage, hintMessage, displayFor } from './format.js';
+import { store, applyFontStep } from './settings.js';
 
 const UNIT_OPTIONS = ['', 'g', 'kg', 'ml', 'L', 'pcs'];
 const X_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
@@ -147,11 +148,6 @@ $('clear-all').addEventListener('click', () => {
 
 // --- View and font size, remembered on this phone ---
 
-const store = {
-  get: k => { try { return localStorage.getItem(k); } catch { return null; } },
-  set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage blocked: still works, just not remembered */ } },
-};
-
 function setView(view) {
   state.view = VIEWS[view] ? view : 'banner';
   store.set('whichone.view', state.view);
@@ -161,11 +157,7 @@ function setView(view) {
 }
 
 function setFontStep(n) {
-  state.fontStep = Math.min(3, Math.max(0, Number(n) || 0));
-  store.set('whichone.fontStep', String(state.fontStep));
-  document.documentElement.dataset.fontStep = state.fontStep;
-  $('font-down').disabled = state.fontStep === 0;
-  $('font-up').disabled = state.fontStep === 3;
+  state.fontStep = applyFontStep(n);
   render();
 }
 

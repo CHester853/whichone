@@ -15,6 +15,15 @@ For each item, WhichOne works out **price ÷ quantity** and ranks the items from
 - **Number input** accepts `1.5` and `1,5`, `1,000` and `1 000`, and ignores currency symbols like `$` or `฿`.
 - **Price per unit** is shown at a readable scale (per kg, per 100 g, per L, per 100 ml, per piece, per 100 …), chosen so the cheapest number isn't something like 0.00.
 
+## The final price rules
+
+- **Final price** = price × (1 − promotion %) × (1 − extra promotion %) × (1 + tax %).
+- **Promotions stack on each other.** An extra 10% off applies to the already-discounted price, so 20% + 10% is 28% off, not 30%. This is how US stores normally ring up "extra % off".
+- **Order of tax and discounts doesn't matter** when everything is a percentage. Tax first or discounts first gives the same total. Example: 100, 20% off, extra 10% off, 8% tax → 77.76 either way.
+- **Empty promotion or tax** counts as 0%.
+- **Tax** starts at 8% (Cuyahoga County, Ohio) and the app remembers the rate you type on this phone.
+- **Promotions** must be 0–100%. Price and tax must be 0 or more.
+
 ## The files
 
 | File | What it does |
@@ -24,15 +33,19 @@ For each item, WhichOne works out **price ÷ quantity** and ranks the items from
 | `app.js` | The screen: item list, Banner and Cards views, A− / A+, the install tip, remembering settings |
 | `compare.js` | The maths. Pure functions with no screen code: `parseNumber`, `compare` |
 | `format.js` | Turns numbers into text: "41.00 per L", "+9.8%", "2 L · 82" |
+| `price.html` | The Final price page skeleton |
+| `price.js` | The final price maths. Pure function with no screen code: `finalPrice` |
+| `price-page.js` | The Final price screen: inputs, result banner, remembering the tax rate |
+| `settings.js` | Settings both pages share: saving to the phone and the A− / A+ text size |
 | `sw.js` | Service worker: saves the app on the phone so it works offline |
 | `manifest.webmanifest` | App name, icon and colours for **Add to Home Screen** |
 | `icons/` | App icon (`icon.svg` is the source; the PNGs are exported from it) |
 | `fonts/` | Atkinson Hyperlegible, bundled so it works offline |
-| `tests/` | Automatic tests for `compare.js` and `format.js` |
+| `tests/` | Automatic tests for `compare.js`, `format.js` and `price.js` |
 
 ## What's saved on the phone
 
-Only the text size, the chosen layout, and whether the install tip was closed (in `localStorage`, keys starting with `whichone.`). The items you type are never saved or sent anywhere.
+Only the text size, the chosen layout, the tax rate on the Final price page, and whether the install tip was closed (in `localStorage`, keys starting with `whichone.`). The items you type are never saved or sent anywhere.
 
 ## Design
 

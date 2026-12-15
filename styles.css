@@ -61,6 +61,16 @@ button, input, select { font: inherit; color: inherit; }
 .seg button[aria-pressed="true"] { background: var(--primary); color: #fff; border-color: var(--primary); }
 .seg button:disabled { opacity: 0.4; cursor: default; }
 
+/* Page nav */
+.nav { display: flex; gap: 0.25rem; margin-bottom: 1rem; }
+.nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.8rem;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--card);
+  color: var(--primary); font-weight: 700; text-decoration: none;
+}
+.nav a[aria-current="page"] { background: var(--primary); color: #fff; border-color: var(--primary); }
+#price-form { margin-top: 1rem; }
+
 /* Buttons */
 .primary, .secondary {
   display: block; width: 100%; min-height: 48px; margin-top: 0.75rem;
