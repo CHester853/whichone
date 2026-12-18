@@ -13,3 +13,12 @@ export function applyFontStep(n) {
   document.getElementById('font-up').disabled = step === 3;
   return step;
 }
+
+export function applyTheme(theme) {
+  const pop = theme === 'pop';
+  store.set('whichone.theme', pop ? 'pop' : 'normal');
+  if (pop) document.documentElement.dataset.theme = 'pop';
+  else delete document.documentElement.dataset.theme;
+  document.getElementById('theme-pop').setAttribute('aria-pressed', String(pop));
+  return pop ? 'pop' : 'normal';
+}

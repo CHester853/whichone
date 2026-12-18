@@ -1,6 +1,6 @@
 import { compare } from './compare.js';
 import { formatPercent, formatMoney, itemLabel, incompatibleMessage, hintMessage, displayFor } from './format.js';
-import { store, applyFontStep } from './settings.js';
+import { store, applyFontStep, applyTheme } from './settings.js';
 
 const UNIT_OPTIONS = ['', 'g', 'kg', 'ml', 'L', 'pcs'];
 const X_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
@@ -167,6 +167,9 @@ $('view-toggle').addEventListener('click', e => {
 });
 $('font-down').addEventListener('click', () => setFontStep(state.fontStep - 1));
 $('font-up').addEventListener('click', () => setFontStep(state.fontStep + 1));
+
+let theme = applyTheme(store.get('whichone.theme'));
+$('theme-pop').addEventListener('click', () => { theme = applyTheme(theme === 'pop' ? 'normal' : 'pop'); });
 
 // --- Install hint (iPhone/iPad Safari only, until installed or dismissed) ---
 

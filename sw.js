@@ -1,5 +1,5 @@
 // Bump the version on every deploy that changes any file below, or phones keep the old copy.
-const CACHE = 'whichone-v2';
+const CACHE = 'whichone-v3';
 
 const FILES = [
   './',
