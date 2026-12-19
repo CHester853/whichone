@@ -1,6 +1,6 @@
 import { finalPrice } from './price.js';
 import { formatMoney } from './format.js';
-import { store, applyFontStep } from './settings.js';
+import { store, applyFontStep, applyTheme } from './settings.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -58,3 +58,6 @@ $('font-up').addEventListener('click', () => { fontStep = applyFontStep(fontStep
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
 
 render();
+
+let theme = applyTheme(store.get('whichone.theme'));
+$('theme-pop').addEventListener('click', () => { theme = applyTheme(theme === 'pop' ? 'normal' : 'pop'); });

@@ -29,14 +29,14 @@ For each item, WhichOne works out **price ÷ quantity** and ranks the items from
 | File | What it does |
 |------|--------------|
 | `index.html` | The page skeleton |
-| `styles.css` | Colours, font, layout, the 4 text sizes |
+| `styles.css` | Colours, font, layout, the 4 text sizes, the Pop art theme |
 | `app.js` | The screen: item list, Banner and Cards views, A− / A+, the install tip, remembering settings |
 | `compare.js` | The maths. Pure functions with no screen code: `parseNumber`, `compare` |
 | `format.js` | Turns numbers into text: "41.00 per L", "+9.8%", "2 L · 82" |
 | `price.html` | The Final price page skeleton |
 | `price.js` | The final price maths. Pure function with no screen code: `finalPrice` |
 | `price-page.js` | The Final price screen: inputs, result banner, remembering the tax rate |
-| `settings.js` | Settings both pages share: saving to the phone and the A− / A+ text size |
+| `settings.js` | Settings both pages share: saving to the phone, the A− / A+ text size and the Pop theme |
 | `sw.js` | Service worker: saves the app on the phone so it works offline |
 | `manifest.webmanifest` | App name, icon and colours for **Add to Home Screen** |
 | `icons/` | App icon (`icon.svg` is the source; the PNGs are exported from it) |
@@ -45,11 +45,11 @@ For each item, WhichOne works out **price ÷ quantity** and ranks the items from
 
 ## What's saved on the phone
 
-Only the text size, the chosen layout, the tax rate on the Final price page, and whether the install tip was closed (in `localStorage`, keys starting with `whichone.`). The items you type are never saved or sent anywhere.
+Only the text size, the chosen layout, the theme (normal or Pop), the tax rate on the Final price page, and whether the install tip was closed (in `localStorage`, keys starting with `whichone.`). The items you type are never saved or sent anywhere.
 
 ## Design
 
 - Font: Atkinson Hyperlegible, designed for easy reading.
-- Colours: blue `#0369A1` for buttons, green `#16A34A` for cheapest, red `#DC2626` for more expensive.
+- Colours: blue `#0369A1` for buttons, green `#16A34A` for cheapest, red `#DC2626` for more expensive. The Pop theme uses blue `#0057B8` for buttons and cheapest, red `#C40000` for more expensive, on yellow halftone dots.
 - Every button is at least 44 × 44 px.
 - Colour is never the only signal; there's always a label or a percentage.

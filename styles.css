@@ -129,6 +129,34 @@ button, input, select { font: inherit; color: inherit; }
 .item .msg { margin: 0.5rem 0 0; color: var(--more); font-size: 0.9rem; }
 .item .msg:empty { display: none; }
 
+/* Pop art theme: halftone dots, comic outlines. Blue marks the winner; red stays "costs more". */
+html[data-theme="pop"] {
+  --primary: #0057B8; --text: #111; --muted: #222; --card: #fff; --border: #111;
+  --best: #0057B8; --best-banner: #0057B8; --best-tint: #FFF36B; --more: #C40000;
+}
+html[data-theme="pop"] body { background: radial-gradient(#F5A800 22%, transparent 23%) 0 0/14px 14px, #FFE600; }
+html[data-theme="pop"] h1 { font-family: Impact, sans-serif; font-weight: 400; font-size: 2rem; letter-spacing: 0.04em; color: #fff; -webkit-text-stroke: 1.5px #111; text-shadow: 3px 3px 0 #C40000; }
+html[data-theme="pop"] h2 { display: inline-block; padding: 0.1rem 0.6rem; background: #fff; border: 3px solid #111; transform: rotate(-2deg); font-family: Impact, sans-serif; font-weight: 400; letter-spacing: 0.04em; }
+html[data-theme="pop"] .seg button, html[data-theme="pop"] .nav a, html[data-theme="pop"] .secondary {
+  background: #fff; color: #111; border: 3px solid #111; border-radius: 6px; box-shadow: 3px 3px 0 #111;
+}
+html[data-theme="pop"] .seg button[aria-pressed="true"], html[data-theme="pop"] .nav a[aria-current="page"], html[data-theme="pop"] .primary {
+  background: #0057B8; color: #fff; border: 3px solid #111; border-radius: 6px; box-shadow: 3px 3px 0 #111;
+}
+html[data-theme="pop"] .nav, html[data-theme="pop"] .controls { flex-wrap: wrap; gap: 0.5rem; }
+html[data-theme="pop"] .nav a { white-space: nowrap; }
+html[data-theme="pop"] .primary, html[data-theme="pop"] .secondary { font-family: Impact, sans-serif; font-weight: 400; font-size: 1.15rem; letter-spacing: 0.06em; }
+html[data-theme="pop"] .result, html[data-theme="pop"] .card, html[data-theme="pop"] .item, html[data-theme="pop"] .hint, html[data-theme="pop"] #install-hint:not([hidden]) {
+  background: #fff; border: 3px solid #111; border-radius: 8px; box-shadow: 6px 6px 0 #111;
+}
+html[data-theme="pop"] .hint { color: #111; }
+html[data-theme="pop"] .banner { background: radial-gradient(#1E7FE0 25%, transparent 26%) 0 0/10px 10px, #0057B8; border-bottom: 3px solid #111; }
+html[data-theme="pop"] .banner .big { font-family: Impact, sans-serif; font-weight: 400; font-size: 2.3rem; letter-spacing: 0.03em; text-shadow: 3px 3px 0 #111; }
+html[data-theme="pop"] .rows li:not(:last-child) { border-bottom: 2px solid #111; }
+html[data-theme="pop"] .card.win { border: 3px solid #111; background: #FFF36B; }
+html[data-theme="pop"] .tag { background: #0057B8; color: #fff; border: 2px solid #111; }
+html[data-theme="pop"] .item input, html[data-theme="pop"] .item select { border: 2px solid #111; border-radius: 4px; }
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
